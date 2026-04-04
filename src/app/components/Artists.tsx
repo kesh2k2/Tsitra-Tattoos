@@ -75,7 +75,7 @@ export default function Artists() {
                 Crafting <span className="underline decoration-red-600 underline-offset-8 text-red-600">Eternal Stories</span> Through Precision Art.
               </h3>
               <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                With over a decade of mastery in Sri Lanka’s tattoo scene, Sithum specializes in 
+                With over a decade of mastery in Sri Lanka’s tattoo scene, Supun specializes in 
                 <span className="text-white font-semibold"> Black & Grey Realism</span> and 
                 <span className="text-white font-semibold"> Hyper-Detailed Script</span>. 
                 Every stroke is an intentional dialogue between the artist and the skin’s canvas.
