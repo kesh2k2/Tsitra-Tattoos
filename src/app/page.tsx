@@ -40,7 +40,7 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        variants={fadeInVariants}
+        
       >
         <Artists />
       </motion.section>
@@ -51,7 +51,7 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        variants={fadeInVariants}
+        
       >
         <Gallery />
       </motion.section>
@@ -62,7 +62,7 @@ export default function Home() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        variants={fadeInVariants}
+     
       >
         <Pricing />
       </motion.section>
