@@ -1,19 +1,28 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 export default function PreLoader() {
   const [isLoading, setIsLoading] = useState(true);
-  const [counter, setCounter] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    // GIF එකේ duration එක 2.2s නිසා exact match වෙන්න මෙහෙම හදමු
+    const duration = 2200; 
+    const intervalTime = duration / 100;
+
     const timer = setInterval(() => {
-      setCounter((prev) => (prev < 100 ? prev + 1 : 100));
-    }, 25);
+      setProgress((prev) => {
+        if (prev < 100) return prev + 1;
+        clearInterval(timer);
+        return 100;
+      });
+    }, intervalTime);
 
     const timeout = setTimeout(() => {
       setIsLoading(false);
-    }, 4500); 
+    }, duration + 400); // GIF එක ඉවර වෙලා පොඩි විරාමයක් දීලා exit වෙන්න
 
     return () => {
       clearInterval(timer);
@@ -28,70 +37,62 @@ export default function PreLoader() {
           key="loader"
           initial={{ opacity: 1 }}
           exit={{ 
-            clipPath: "inset(0 0 100% 0)", 
-            transition: { duration: 1.2, ease: [0.76, 0, 0.24, 1] } 
+            y: "-100%", 
+            transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } 
           }}
-          className="fixed inset-0 z-[9999] bg-black flex items-center justify-center overflow-hidden"
+          // මෙතන BG එක Pure Black (#000000) කළා
+          className="fixed inset-0 z-[9999] bg-[#000000] flex flex-col items-center justify-center overflow-hidden"
         >
-          {/* 1. Full Screen Video Background */}
-          <motion.div 
-            initial={{ scale: 1.1, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 2, ease: "easeOut" }}
-            // mix-blend-screen use karanne video eka background ekath ekka merge wenna
-            className="absolute inset-0 w-full h-full z-0 mix-blend-screen"
-          >
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              // 'object-cover' ensures it fills 100% width and height on any screen size
-              className="w-full h-full object-cover shadow-2xl"
+          {/* Main Content */}
+          <div className="relative flex flex-col items-center">
+            
+            {/* Logo GIF Section */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="relative w-56 h-56 md:w-72 md:h-72 mb-6"
             >
-              <source src="/logo-animation.mp4" type="video/mp4" />
-            </video>
-          </motion.div>
+              <Image 
+                src="/logo-animation.gif" 
+                alt="Tsitra Tattoo Animation"
+                fill
+                unoptimized
+                className="object-contain"
+                priority
+              />
+            </motion.div>
 
-          {/* 2. Red Ambient Glow (Layered behind text, over video) */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.15)_0%,transparent_80%)] z-10 pointer-events-none" />
-
-          {/* 3. Responsive UI Overlay */}
-          <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-12 z-20">
-            {/* Top Branding (Optional) */}
-            <div className="flex justify-start">
-               <span className="text-white/10 text-[10px] uppercase tracking-[1.5em] font-light">
-                 Est. 2024
-               </span>
-            </div>
-
-            {/* Bottom Section */}
-            <div className="flex justify-between items-end w-full">
-              <div className="flex flex-col gap-2">
-                <div className="h-[1px] w-20 bg-red-600/50" />
-                <span className="text-white/20 text-[9px] uppercase tracking-[0.5em] font-light">
-                  System Initialized
-                </span>
-                <span className="text-white/70 text-[11px] md:text-[14px] uppercase tracking-[1.2em] font-bold">
-                  Tsitra Tattoo
-                </span>
-              </div>
-
-              <div className="flex flex-col items-end">
-                 <motion.span 
-                  className="text-red-600 font-mono text-5xl md:text-8xl font-black tracking-tighter leading-none"
-                 >
-                  {counter.toString().padStart(3, '0')}
-                </motion.span>
-                <span className="text-red-600/40 text-[10px] uppercase tracking-[0.3em] font-bold mt-2">
-                  Percent Ready
-                </span>
+            {/* Premium White Progress Bar */}
+            <div className="relative">
+              <div className="w-40 md:w-56 h-[1.5px] bg-white/5 relative overflow-hidden">
+                <motion.div 
+                  className="absolute left-0 top-0 h-full bg-white"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${progress}%` }}
+                  transition={{ ease: "linear" }}
+                  style={{ boxShadow: "0px 0px 8px rgba(255, 255, 255, 0.5)" }} // White glow එකක් එකතු කළා
+                />
               </div>
             </div>
+
+            {/* Percentage Indicator */}
+            <motion.div 
+              className="mt-4 flex flex-col items-center gap-1"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              <span className="text-white/30 font-mono text-[9px] tracking-[0.4em] uppercase">
+                Loading Mastery
+              </span>
+              <span className="text-white font-mono text-xs font-light">
+                {progress}%
+              </span>
+            </motion.div>
           </div>
 
-          {/* 4. Luxury Grain Texture */}
-          <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] z-30"></div>
+          {/* පිටුපසින් පෙනෙන ඉතා සියුම් Grain texture එක (Pro look එකක් දෙන්න) */}
+          <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
         </motion.div>
       )}
     </AnimatePresence>
