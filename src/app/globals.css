@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Default Next.js Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Your Custom Tattoo Shop Fonts */
+  --font-jaini: var(--font-jaini);
+  --font-jacquard: var(--font-jacquard);
+  --font-italiana: var(--font-italiana);
+
+  /* Brand Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+:root {
+  /* Setting dark mode as default for the tattoo shop vibe */
+  --background: #0a0a0a; 
+  --foreground: #ededed;
+}
+
+/* If the user specifically prefers light mode, you can keep this, 
+   but most tattoo sites stay dark */
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* This ensures your custom fonts are available globally */
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+
+/* Optional: Smooth scrolling for when you click nav links like #about */
+html {
+  scroll-behavior: smooth;
+}section {
+  scroll-margin-top: 80px; 
+}
